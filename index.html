@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깃허브 화면 안내</title>
+<meta name="description" content="깃허브를 처음 쓰는 사람을 위해 홈페이지부터 Dashboard, Repositories, 저장소, 파일, Pages까지 화면과 명칭을 단계별로 설명합니다.">
+<meta name="claude:search" content="깃허브를 처음 쓰는 사람을 위한 한국어 화면 안내. 홈페이지, Dashboard, Repositories, 저장소, 파일과 커밋, Pages를 큰 개념부터 차례로 그림과 번호로 설명한다. 화면 그림의 번호를 누르면 해당 명칭 설명이 표시된다. GitHub 입문, 깃허브 사용법, 용어 설명.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* 1. 색: 여기만 바꿔도 분위기가 달라집니다 */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0a1a12);
+  --ink: light-dark(#0b2217, #e4f5ea);
+  --soft: light-dark(#46594f, #a6bfb0);
+  --hero: light-dark(#5fed83, #0f5a2c);
+  --hero2: light-dark(#e3fbe9, #10291b);
+  --pin: light-dark(#c4281a, #ff8a75);
+  --on-pin: light-dark(#ffffff, #2c0a04);
+  --hit: light-dark(#ffe9a8, #54440f);
+  /* 깃허브 화면 그림에 쓰는 색 */
+  --g-bg: light-dark(#ffffff, #0d1117);
+  --g-bar: light-dark(#f6f8fa, #161b22);
+  --g-line: light-dark(#d1d9e0, #3d444d);
+  --g-ink: light-dark(#1f2328, #f0f6fc);
+  --g-soft: light-dark(#59636e, #9198a1);
+  --g-link: light-dark(#0969da, #4493f8);
+  --g-btn: light-dark(#1f883d, #238636);
+  --g-tab: #fd8c73;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+/* 2. 기본 */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+  font: 17px/1.65 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.15; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.2; }
+svg.i { width: 16px; height: 16px; fill: currentColor; flex: none; vertical-align: -2px; }
+:focus-visible { outline: 3px solid var(--pin); outline-offset: 2px; }
+.band { padding: clamp(40px, 6vw, 80px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+/* 3. 첫 화면: 큰 상자 안에 작은 상자 */
+.hero { background: var(--hero); }
+.hero .wrap { display: grid; gap: 32px; align-items: center; }
+.hero p { margin-top: 18px; font-size: 19px; max-width: 26em; }
+.nest div { border-radius: 18px; padding: 10px 0 0 clamp(12px, 2.4vw, 26px); }
+.nest a {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding-right: 12px;
+  color: inherit; text-decoration: none; font-weight: 700; font-size: clamp(17px, 2vw, 21px); line-height: 1.25;
+}
+.nest a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nest small { font-weight: 400; font-size: 15px; }
+.nest svg { width: 24px; height: 24px; }
+.n1 { background: #0b2217; color: #fff; }
+.n1 > a svg { width: 38px; height: 38px; }
+.n2 { background: #0f5a2c; color: #fff; }
+.n3 { background: #2da44e; color: #04140a; }
+.n4 { background: #aceebb; color: #0b2217; }
+.nest .n5 { background: #fff; color: #0b2217; padding-bottom: 14px; }
+
+/* 4. 단계별 설명 */
+.step:nth-of-type(odd) { background: var(--hero2); }
+.step { scroll-margin-top: 0; }
+.head { max-width: 46em; }
+.head h2 span { display: inline-block; min-width: 1.2em; color: var(--pin); }
+.head p { margin-top: 12px; }
+.how { font-weight: 600; }
+.pair { display: grid; gap: 28px; margin-top: 28px; align-items: start; }
+.terms { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.terms li { position: relative; padding: 8px 10px 8px 46px; border-radius: 10px; }
+.terms li > i { position: absolute; left: 10px; top: 10px; }
+.terms b { font-size: 18px; }
+.terms p { color: var(--soft); font-size: 16px; line-height: 1.55; }
+.terms .on { background: var(--hit); }
+.terms .on p { color: var(--ink); }
+.note { margin-top: 24px; max-width: 46em; font-size: 16px; color: var(--soft); }
+
+/* 5. 번호표 */
+.pin, .terms li > i {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%;
+  background: var(--pin); color: var(--on-pin); font: 700 14px/1 "IBM Plex Sans KR", sans-serif;
+}
+.pin { border: 0; padding: 0; cursor: pointer; position: relative; vertical-align: middle; }
+.pin::after { content: ""; position: absolute; inset: -8px; }
+.pin.on { box-shadow: 0 0 0 4px var(--hit), 0 0 0 6px var(--pin); }
+
+/* 6. 깃허브 화면 그림 */
+.shot {
+  background: var(--g-bg); color: var(--g-ink); border: 1px solid var(--g-line); border-radius: 12px; overflow: hidden;
+  font-size: 14px; line-height: 1.5; box-shadow: 0 14px 34px rgb(5 40 20 / .16);
+}
+.url { background: var(--g-line); padding: 8px 12px; }
+.url span { display: block; background: var(--g-bg); border-radius: 16px; padding: 4px 14px; font-size: 14px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top { background: var(--g-bar); padding: 12px 14px; }
+.top svg.logo { width: 30px; height: 30px; }
+.line { border-bottom: 1px solid var(--g-line); }
+.push { margin-left: auto; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--g-line); background: var(--g-bar); border-radius: 6px; padding: 4px 11px; font-weight: 600; }
+.btn.go { background: var(--g-btn); border-color: var(--g-btn); color: #fff; }
+.face { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(#f7b267 55%, #4f7cac 55%); }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 6px 14px 0; background: var(--g-bar); }
+.tabs span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px 8px; border-bottom: 2px solid transparent; }
+.tabs .cur { border-color: var(--g-tab); font-weight: 600; }
+.in { padding: 16px 14px; display: grid; gap: 12px; }
+.two { display: grid; gap: 18px; }
+.link { color: var(--g-link); font-weight: 600; }
+.dim { color: var(--g-soft); }
+.pill { border: 1px solid var(--g-line); border-radius: 12px; padding: 0 8px; font-size: 13px; color: var(--g-soft); }
+.box { border: 1px solid var(--g-line); border-radius: 8px; overflow: hidden; }
+.box > * { padding: 9px 12px; }
+.box > * + * { border-top: 1px solid var(--g-line); }
+.box > .bar { background: var(--g-bar); }
+.field { border: 1px solid var(--g-line); border-radius: 6px; padding: 4px 10px; color: var(--g-soft); }
+.poster { padding: 38px 18px; text-align: center; background: #0b2217; color: #fff; display: grid; gap: 16px; justify-items: center; }
+.poster svg { width: 96px; height: 96px; }
+.poster .row { justify-content: center; }
+pre { margin: 0; overflow-x: auto; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; }
+.live { border: 1px solid var(--g-btn); border-radius: 8px; padding: 12px; }
+
+/* 7. 화면에 안 보이는 말 */
+.words { background: var(--hero); }
+.words dl { margin: 28px 0 0; display: grid; gap: 24px 40px; }
+.words dt { font-weight: 700; font-size: 22px; }
+.words dd { margin: 4px 0 0; }
+footer { font-size: 15px; color: var(--soft); }
+footer a { color: inherit; }
+
+@media (min-width: 640px) {
+  .side { grid-template-columns: 200px 1fr; }
+  .about { grid-template-columns: 1fr 170px; }
+  .words dl { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .hero .wrap { grid-template-columns: 5fr 7fr; gap: 56px; }
+  .pair { grid-template-columns: 7fr 5fr; gap: 40px; }
+  .shot { position: sticky; top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<!-- 아이콘: GitHub Octicons (MIT License) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="book" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></symbol>
+<symbol id="browser" viewBox="0 0 16 16"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25ZM14.5 6h-13v7.25c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Zm-6-3.5v2h6V2.75a.25.25 0 0 0-.25-.25ZM5 2.5v2h2v-2Zm-3.25 0a.25.25 0 0 0-.25.25V4.5h2v-2Z"/></symbol>
+<symbol id="code" viewBox="0 0 16 16"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"/></symbol>
+<symbol id="file" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></symbol>
+<symbol id="gear" viewBox="0 0 16 16"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"/></symbol>
+<symbol id="git-branch" viewBox="0 0 16 16"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></symbol>
+<symbol id="git-pull-request" viewBox="0 0 16 16"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/></symbol>
+<symbol id="graph" viewBox="0 0 16 16"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"/></symbol>
+<symbol id="history" viewBox="0 0 16 16"><path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"/></symbol>
+<symbol id="home" viewBox="0 0 16 16"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"/></symbol>
+<symbol id="issue-opened" viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></symbol>
+<symbol id="mark-github" viewBox="0 0 24 24"><path d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z"/></symbol>
+<symbol id="pencil" viewBox="0 0 16 16"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"/></symbol>
+<symbol id="play" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"/></symbol>
+<symbol id="repo" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></symbol>
+<symbol id="shield" viewBox="0 0 16 16"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></symbol>
+<symbol id="table" viewBox="0 0 16 16"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25ZM6.5 6.5v8h7.75a.25.25 0 0 0 .25-.25V6.5Zm8-1.5V1.75a.25.25 0 0 0-.25-.25H6.5V5Zm-13 1.5v7.75c0 .138.112.25.25.25H5v-8ZM5 5V1.5H1.75a.25.25 0 0 0-.25.25V5Z"/></symbol>
+<symbol id="three-bars" viewBox="0 0 16 16"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></symbol>
+</svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>깃허브, 큰 화면부터 차례로 보기</h1>
+      <p>깃허브(GitHub)는 파일과 그 변경 기록을 인터넷에 보관하는 곳입니다. 큰 상자를 열면 작은 상자가 나오듯, 한 단계씩 안으로 들어가며 화면과 이름을 익혀 봅니다.</p>
+    </div>
+    <nav class="nest" aria-label="단계 바로 가기">
+      <div class="n1"><a href="#home"><svg class="i" aria-hidden="true"><use href="#mark-github"/></svg> <span>1. 홈페이지 <small>고양이 로고</small></span></a>
+        <div class="n2"><a href="#dashboard"><svg class="i" aria-hidden="true"><use href="#home"/></svg> <span>2. Dashboard <small>내 첫 화면</small></span></a>
+          <div class="n3"><a href="#repositories"><svg class="i" aria-hidden="true"><use href="#book"/></svg> <span>3. Repositories <small>저장소 목록</small></span></a>
+            <div class="n4"><a href="#repository"><svg class="i" aria-hidden="true"><use href="#repo"/></svg> <span>4. 저장소 <small>작업 하나</small></span></a>
+              <div class="n5"><a href="#file"><svg class="i" aria-hidden="true"><use href="#file"/></svg> <span>5. 파일과 커밋</span></a>
+                <a href="#pages"><svg class="i" aria-hidden="true"><use href="#browser"/></svg> <span>6. Pages <small>웹사이트로 공개</small></span></a></div>
+            </div></div></div></div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band step" id="home"><div class="wrap">
+  <div class="head">
+    <h2><span>1</span> 홈페이지</h2>
+    <p>깃허브의 가장 큰 입구이고, 주소는 github.com입니다. 어느 화면에 있든 왼쪽 위 고양이 로고를 누르면 여기로 돌아옵니다.</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com</span></div>
+      <div class="row top line"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> <svg class="i logo" aria-label="고양이 로고"><use href="#mark-github"/></svg> <span class="row push"><button class="pin" type="button" aria-label="2번 설명 보기">2</button> <span>Sign in</span> <button class="pin" type="button" aria-label="3번 설명 보기">3</button> <span class="btn">Sign up</span></span></div>
+      <div class="poster"><svg class="i" aria-hidden="true"><use href="#mark-github"/></svg> <span>로그인하기 전에는 깃허브를 소개하는 화면이 나옵니다</span></div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>고양이 로고</b><p>깃허브의 상징인 옥토캣(Octocat)입니다. 길을 잃으면 이 로고를 누르세요.</p></li>
+      <li><i>2</i><b>Sign in</b><p>로그인. 이미 계정이 있을 때 누릅니다.</p></li>
+      <li><i>3</i><b>Sign up</b><p>회원가입. 계정을 처음 만들 때 누릅니다.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band step" id="dashboard"><div class="wrap">
+  <div class="head">
+    <h2><span>2</span> Dashboard</h2>
+    <p>로그인하면 같은 github.com 주소가 소개 화면 대신 내 Dashboard(대시보드)로 바뀝니다. 내 저장소와 최근 소식을 모아 보는 개인 첫 화면입니다.</p>
+    <p class="how">가는 법: 로그인한 뒤 고양이 로고 누르기</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com</span></div>
+      <div class="row top line"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> <span class="btn"><svg class="i" aria-hidden="true"><use href="#three-bars"/></svg></span> <svg class="i logo" aria-hidden="true"><use href="#mark-github"/></svg> <b>Dashboard</b> <span class="row push"><button class="pin" type="button" aria-label="2번 설명 보기">2</button> <span class="btn">+</span> <button class="pin" type="button" aria-label="3번 설명 보기">3</button> <span class="face"></span></span></div>
+      <div class="in two side">
+        <div class="in" style="padding:0;align-content:start">
+          <div class="row"><button class="pin" type="button" aria-label="4번 설명 보기">4</button> <b>Top repositories</b></div>
+          <div class="row"><svg class="i" aria-hidden="true"><use href="#repo"/></svg> <span class="link">my-id/my-first-site</span></div>
+          <div class="row"><svg class="i" aria-hidden="true"><use href="#repo"/></svg> <span class="link">my-id/homework</span></div>
+        </div>
+        <div class="in" style="padding:0;align-content:start">
+          <div class="row"><button class="pin" type="button" aria-label="5번 설명 보기">5</button> <b>Feed</b></div>
+          <div class="box"><div><b>friend-a</b> <span class="dim">starred a repository</span></div><div><b>friend-b</b> <span class="dim">created a repository</span></div></div>
+        </div>
+      </div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>메뉴(세 줄)</b><p>깃허브의 주요 화면으로 가는 전체 메뉴를 엽니다.</p></li>
+      <li><i>2</i><b>+ 버튼</b><p>새로 만들기. New repository를 고르면 새 저장소를 만듭니다.</p></li>
+      <li><i>3</i><b>프로필 사진</b><p>내 계정 메뉴. 내 저장소 목록과 계정 설정이 여기 있습니다.</p></li>
+      <li><i>4</i><b>Top repositories</b><p>내가 최근에 활동한 저장소가 자동으로 모입니다. 이름을 누르면 바로 들어갑니다.</p></li>
+      <li><i>5</i><b>Feed</b><p>내가 팔로우한 사람과 지켜보는 저장소의 소식입니다.</p></li>
+    </ol>
+  </div>
+  <p class="note">깃허브가 이 화면을 자주 바꾸고 있어, 계정에 따라 Copilot(AI) 입력창이나 Issues 목록이 먼저 보일 수 있습니다.</p>
+</div></section>
+
+<section class="band step" id="repositories"><div class="wrap">
+  <div class="head">
+    <h2><span>3</span> Repositories</h2>
+    <p>내가 가진 저장소가 모두 나오는 목록입니다. Repository(리포지토리)는 저장소라는 뜻이고, 작업 하나를 담는 폴더라고 생각하면 됩니다.</p>
+    <p class="how">가는 법: 오른쪽 위 프로필 사진을 누르고 Repositories 고르기</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com/my-id?tab=repositories</span></div>
+      <div class="tabs line" style="padding-top:12px"><span>Overview</span><span class="cur"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> Repositories</span><span>Projects</span><span>Packages</span><span>Stars</span></div>
+      <div class="in">
+        <div class="row"><span class="field" style="flex:1">Find a repository...</span> <button class="pin" type="button" aria-label="2번 설명 보기">2</button> <span class="btn go"><svg class="i" aria-hidden="true"><use href="#repo"/></svg> New</span></div>
+        <div class="box">
+          <div><div class="row"><button class="pin" type="button" aria-label="3번 설명 보기">3</button> <span class="link">my-first-site</span> <button class="pin" type="button" aria-label="4번 설명 보기">4</button> <span class="pill">Public</span></div><span class="dim">나의 첫 웹사이트</span></div>
+          <div><div class="row"><span class="link">homework</span> <span class="pill">Private</span></div><span class="dim">수업 과제 모음</span></div>
+        </div>
+      </div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>Repositories 탭</b><p>내 프로필 화면의 여러 탭 가운데 저장소 목록입니다.</p></li>
+      <li><i>2</i><b>New</b><p>새 저장소를 만드는 초록 버튼입니다.</p></li>
+      <li><i>3</i><b>저장소 이름</b><p>누르면 그 저장소 안으로 들어갑니다. 이름은 주소에도 그대로 쓰입니다.</p></li>
+      <li><i>4</i><b>Public / Private</b><p>Public은 누구나 볼 수 있고, Private은 나와 내가 초대한 사람만 볼 수 있습니다. 비밀번호나 개인정보는 Public에 올리지 마세요.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band step" id="repository"><div class="wrap">
+  <div class="head">
+    <h2><span>4</span> 저장소 하나</h2>
+    <p>저장소 안으로 들어온 화면입니다. 위쪽에는 하는 일별 메뉴가, 아래쪽에는 파일 목록이 있습니다. 주소는 항상 아이디/저장소 이름 순서입니다.</p>
+    <p class="how">가는 법: 목록에서 저장소 이름 누르기</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com/my-id/my-first-site</span></div>
+      <div class="row top"><svg class="i logo" aria-hidden="true"><use href="#mark-github"/></svg> <span>my-id / <b>my-first-site</b></span></div>
+      <div class="tabs line"><span class="cur"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> <svg class="i" aria-hidden="true"><use href="#code"/></svg> Code</span><span><button class="pin" type="button" aria-label="2번 설명 보기">2</button> <svg class="i" aria-hidden="true"><use href="#issue-opened"/></svg> Issues</span><span><button class="pin" type="button" aria-label="3번 설명 보기">3</button> <svg class="i" aria-hidden="true"><use href="#git-pull-request"/></svg> Pull requests</span><span><button class="pin" type="button" aria-label="4번 설명 보기">4</button> <svg class="i" aria-hidden="true"><use href="#play"/></svg> Actions</span><span><button class="pin" type="button" aria-label="5번 설명 보기">5</button> <svg class="i" aria-hidden="true"><use href="#table"/></svg> Projects</span><span><button class="pin" type="button" aria-label="6번 설명 보기">6</button> <svg class="i" aria-hidden="true"><use href="#shield"/></svg> Security and quality</span><span><button class="pin" type="button" aria-label="7번 설명 보기">7</button> <svg class="i" aria-hidden="true"><use href="#graph"/></svg> Insights</span><span><button class="pin" type="button" aria-label="8번 설명 보기">8</button> <svg class="i" aria-hidden="true"><use href="#gear"/></svg> Settings</span></div>
+      <div class="in two about">
+        <div class="in" style="padding:0">
+          <div class="row"><button class="pin" type="button" aria-label="9번 설명 보기">9</button> <span class="btn"><svg class="i" aria-hidden="true"><use href="#git-branch"/></svg> main</span> <span class="row push"><span class="btn">Add file</span> <span class="btn go"><svg class="i" aria-hidden="true"><use href="#code"/></svg> Code</span></span></div>
+          <div class="box">
+            <div class="row bar"><b>my-id</b> <span class="dim">제목 고침</span> <span class="push"><svg class="i" aria-hidden="true"><use href="#history"/></svg> 2 Commits</span></div>
+            <div class="row"><svg class="i" aria-hidden="true"><use href="#file"/></svg> <span>README.md</span> <span class="dim push">처음 만듦</span></div>
+            <div class="row"><svg class="i" aria-hidden="true"><use href="#file"/></svg> <span>index.html</span> <span class="dim push">제목 고침</span></div>
+          </div>
+        </div>
+        <div><b>About</b><p class="dim">나의 첫 웹사이트</p></div>
+      </div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>Code</b><p>파일 목록. 저장소에 들어오면 처음 보이는 화면입니다.</p></li>
+      <li><i>2</i><b>Issues</b><p>할 일, 오류, 질문을 적는 게시판입니다.</p></li>
+      <li><i>3</i><b>Pull requests</b><p>고친 내용을 원본에 합쳐 달라고 요청하고 검토하는 곳입니다.</p></li>
+      <li><i>4</i><b>Actions</b><p>검사나 배포 같은 일을 자동으로 실행합니다.</p></li>
+      <li><i>5</i><b>Projects</b><p>할 일을 표나 보드로 정리합니다.</p></li>
+      <li><i>6</i><b>Security and quality</b><p>보안 문제와 코드 품질을 점검합니다.</p></li>
+      <li><i>7</i><b>Insights</b><p>누가 언제 작업했는지 통계로 봅니다.</p></li>
+      <li><i>8</i><b>Settings</b><p>이름, 공개 여부, Pages 등을 정하는 설정입니다. 관리 권한이 있어야 보입니다.</p></li>
+      <li><i>9</i><b>main (브랜치)</b><p>Branch는 작업 줄기입니다. main은 기준이 되는 줄기이고, 따로 줄기를 만들어 고친 뒤 합칠 수 있습니다.</p></li>
+    </ol>
+  </div>
+  <p class="note">화면이 좁으면 뒤쪽 메뉴는 점 세 개(…) 안에 들어갑니다. 저장소 설정에 따라 Wiki 같은 메뉴가 더 보이기도 합니다.</p>
+</div></section>
+
+<section class="band step" id="file"><div class="wrap">
+  <div class="head">
+    <h2><span>5</span> 파일과 커밋</h2>
+    <p>파일 이름을 누르면 내용이 열립니다. 고친 내용을 저장하는 일을 Commit(커밋)이라고 하며, 커밋할 때마다 그 순간의 모습이 기록으로 남습니다.</p>
+    <p class="how">가는 법: Code 화면에서 파일 이름 누르기</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com/my-id/my-first-site/blob/main/index.html</span></div>
+      <div class="in">
+        <div class="row"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> <span><span class="link">my-first-site</span> / <b>index.html</b></span></div>
+        <div class="box">
+          <div class="row bar"><b>my-id</b> <span class="dim">제목 고침</span> <span class="row push"><button class="pin" type="button" aria-label="2번 설명 보기">2</button> <span><svg class="i" aria-hidden="true"><use href="#history"/></svg> History</span></span></div>
+          <div class="row bar"><span class="btn">Code</span> <span class="row push"><button class="pin" type="button" aria-label="3번 설명 보기">3</button> <span class="btn"><svg class="i" aria-hidden="true"><use href="#pencil"/></svg></span></span></div>
+          <pre>1  &lt;h1&gt;안녕하세요&lt;/h1&gt;
+2  &lt;p&gt;나의 첫 웹사이트입니다.&lt;/p&gt;</pre>
+        </div>
+        <div class="row dim">연필을 눌러 고친 다음</div>
+        <div class="box">
+          <div class="row bar"><b>Commit changes</b></div>
+          <div class="in">
+            <div class="row"><button class="pin" type="button" aria-label="4번 설명 보기">4</button> <span>Commit message</span></div>
+            <span class="field">제목 고침</span>
+            <div class="row"><span class="row push"><button class="pin" type="button" aria-label="5번 설명 보기">5</button> <span class="btn go">Commit changes</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>파일 위치</b><p>지금 어느 저장소의 어떤 파일을 보는지 알려 줍니다. 앞쪽 이름을 누르면 한 단계 위로 갑니다.</p></li>
+      <li><i>2</i><b>History</b><p>이 파일이 바뀐 기록입니다. 예전 모습도 다시 볼 수 있습니다.</p></li>
+      <li><i>3</i><b>연필 버튼</b><p>웹에서 바로 파일을 고칩니다.</p></li>
+      <li><i>4</i><b>Commit message</b><p>무엇을 바꿨는지 적는 한 줄 메모입니다.</p></li>
+      <li><i>5</i><b>Commit changes</b><p>고친 내용을 기록으로 저장합니다.</p></li>
+    </ol>
+  </div>
+  <p class="note">README.md는 저장소의 설명서입니다. 저장소 첫 화면의 파일 목록 아래에 내용이 자동으로 보입니다. index.html은 웹사이트에서 가장 먼저 열리는 파일입니다.</p>
+</div></section>
+
+<section class="band step" id="pages"><div class="wrap">
+  <div class="head">
+    <h2><span>6</span> Pages</h2>
+    <p>저장소에 있는 index.html을 누구나 볼 수 있는 웹사이트로 공개하는 기능입니다. 무료 계정에서는 Public 저장소에서 쓸 수 있습니다.</p>
+    <p class="how">가는 법: 저장소의 Settings를 누르고 왼쪽 메뉴에서 Pages 고르기</p>
+  </div>
+  <div class="pair">
+    <div class="shot">
+      <div class="url"><span>github.com/my-id/my-first-site/settings/pages</span></div>
+      <div class="in two side">
+        <div class="in" style="padding:0;align-content:start">
+          <span class="dim">Code, planning, and automation</span>
+          <div class="row"><button class="pin" type="button" aria-label="1번 설명 보기">1</button> <svg class="i" aria-hidden="true"><use href="#browser"/></svg> <b>Pages</b></div>
+        </div>
+        <div class="in" style="padding:0">
+          <b style="font-size:20px">GitHub Pages</b>
+          <div class="live"><div class="row"><button class="pin" type="button" aria-label="5번 설명 보기">5</button> <span>Your site is live at</span> <span class="btn push">Visit site</span></div><span class="link">https://my-id.github.io/my-first-site/</span></div>
+          <b>Build and deployment</b>
+          <div class="row"><button class="pin" type="button" aria-label="2번 설명 보기">2</button> <span>Source</span> <span class="btn">Deploy from a branch</span></div>
+          <div class="row"><button class="pin" type="button" aria-label="3번 설명 보기">3</button> <span>Branch</span> <span class="btn">main</span> <span class="btn">/(root)</span> <span class="row" style="flex-wrap:nowrap"><button class="pin" type="button" aria-label="4번 설명 보기">4</button> <span class="btn">Save</span></span></div>
+        </div>
+      </div>
+    </div>
+    <ol class="terms">
+      <li><i>1</i><b>Pages 메뉴</b><p>Settings 화면의 왼쪽 메뉴에 있습니다.</p></li>
+      <li><i>2</i><b>Source</b><p>무엇으로 사이트를 만들지 정합니다. Deploy from a branch를 고릅니다.</p></li>
+      <li><i>3</i><b>Branch</b><p>공개할 줄기와 폴더입니다. main과 /(root)를 고릅니다. root는 저장소의 맨 위 폴더입니다.</p></li>
+      <li><i>4</i><b>Save</b><p>누르면 공개가 시작됩니다. 반영까지 최대 10분쯤 걸릴 수 있습니다.</p></li>
+      <li><i>5</i><b>사이트 주소</b><p>아이디.github.io/저장소 이름/ 형태입니다. 이 주소를 친구에게 보내면 됩니다.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band words"><div class="wrap">
+  <h2>화면 밖에서 자주 듣는 말</h2>
+  <dl>
+    <div><dt>Git (깃)</dt><dd>변경 기록을 남기는 프로그램입니다. 깃허브는 Git으로 남긴 기록을 인터넷에 보관하고 함께 쓰게 해 주는 서비스입니다.</dd></div>
+    <div><dt>Clone (클론)</dt><dd>깃허브에 있는 저장소를 내 컴퓨터로 통째로 복사합니다.</dd></div>
+    <div><dt>Push (푸시)</dt><dd>내 컴퓨터에서 커밋한 내용을 깃허브로 올립니다.</dd></div>
+    <div><dt>Fork (포크)</dt><dd>다른 사람의 저장소를 내 계정으로 복사해 와서 자유롭게 고칩니다.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  화면은 이해하기 쉽게 단순하게 다시 그린 것이고, my-id와 my-first-site는 예시 이름입니다. 메뉴 이름은 2026년 12월에 <a href="https://docs.github.com/en">GitHub 공식 문서</a>와 실제 화면을 참고했습니다. GitHub의 공식 사이트가 아닙니다.
+</div></footer>
+
+<script>
+// 그림의 번호를 누르면 같은 번호의 설명을 표시합니다
+{
+  for (const step of document.querySelectorAll('.step')) {
+    const terms = [...step.querySelectorAll('.terms li')];
+    const pins = [...step.querySelectorAll('.pin')];
+    const show = (n, scroll) => {
+      terms.forEach((t, i) => t.classList.toggle('on', i + 1 === n));
+      pins.forEach(p => p.classList.toggle('on', +p.textContent === n));
+      if (scroll) terms[n - 1].scrollIntoView({ block: 'nearest' });
+    };
+    pins.forEach(p => p.addEventListener('click', () => show(+p.textContent, true)));
+    terms.forEach((t, i) => t.addEventListener('click', () => show(i + 1, false)));
+  }
+}
+</script>
+</body>
+</html>
